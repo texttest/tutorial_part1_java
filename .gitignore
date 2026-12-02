@@ -1,0 +1,22 @@
+**/*.iml
+**/.idea
+**/*.received.*
+**/DS_Store/*
+**/DS_Store/*
+**/.DS_Store
+
+# java
+**/target/
+
+# pyenv
+.python-version
+venv
+.venv
+
+# Gradle build output
+*.class
+build/
+.gradle/
+
+# Program log output, when run with Gradle
+*.log
