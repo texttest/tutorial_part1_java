@@ -1,5 +1,5 @@
 # The System Under Test: the test rig, which drives the production code
-executable:dojo.supermarket.TestRig
+executable:org.texttest.tutorial.supermarket.TestRig
 
 # Runs it with 'java', on the classpath Gradle writes in supermarket_receipt/build/test-rig.args.
 # Build it first: '../gradlew testRig' in the supermarket_receipt folder

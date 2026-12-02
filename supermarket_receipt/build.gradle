@@ -26,7 +26,7 @@ if (exercise != null) {
     }
 }
 
-// TextTest runs the test rig (src/test/java/dojo/supermarket/TestRig.java) with
+// TextTest runs the test rig (src/test/java/org/texttest/tutorial/supermarket/TestRig.java) with
 // 'java @build/test-rig.args': this task compiles the code and writes that file. It holds the
 // classpath, the program's classes and the test rig's, with the right separator for this computer.
 def testRigClasspath = sourceSets.test.runtimeClasspath
