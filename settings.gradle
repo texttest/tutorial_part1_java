@@ -5,4 +5,5 @@ plugins {
 
 rootProject.name = 'tutorial_part1_java'
 
+include 'hello_world'
 include 'minesweeper'
