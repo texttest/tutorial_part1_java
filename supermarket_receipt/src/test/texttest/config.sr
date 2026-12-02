@@ -1,0 +1,18 @@
+# The System Under Test: the test rig, which drives the production code
+executable:dojo.supermarket.TestRig
+
+# Runs it with 'java', on the classpath Gradle writes in supermarket_receipt/build/test-rig.args.
+# Build it first: '../gradlew testRig' in the supermarket_receipt folder
+interpreter:java @${TEXTTEST_ROOT}/../../../build/test-rig.args
+
+# Naming scheme to use for files for stdin,stdout and stderr
+filename_convention_scheme:standard
+
+# Expanded name to use for application
+full_name:Supermarket Receipt
+
+# The test rig reads these from its working directory. TextTest copies the
+# nearest one it finds: in the test's own folder first, then up to this folder.
+copy_test_path:catalog.csv
+copy_test_path:offers.csv
+copy_test_path:cart.csv

@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'idea'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+// TextTest runs the test rig (src/test/java/dojo/supermarket/TestRig.java) with
+// 'java @build/test-rig.args': this task compiles the code and writes that file. It holds the
+// classpath, the program's classes and the test rig's, with the right separator for this computer.
+def testRigClasspath = sourceSets.test.runtimeClasspath
+def testRigArgs = layout.buildDirectory.file('test-rig.args')
+tasks.register('testRig') {
+    group = 'build'
+    description = 'Compiles the program and the test rig, and writes build/test-rig.args for TextTest.'
+    dependsOn 'testClasses'
+    inputs.files(testRigClasspath)
+    outputs.file(testRigArgs)
+    doLast {
+        def classpath = testRigClasspath.files.collect { it.absolutePath.replace('\\', '/') }.join(File.pathSeparator)
+        testRigArgs.get().asFile.text = "-cp \"${classpath}\"\n"
+    }
+}
+
+// Runs the TextTest suite in src/test/texttest in the console. Needs 'texttestc' on the PATH.
+// To view and approve differences, use the GUI instead: texttest -d src/test/texttest
+tasks.register('texttest', Exec) {
+    group = 'verification'
+    description = 'Compiles the program and the test rig, and runs the TextTest tests in src/test/texttest.'
+    dependsOn 'testRig'
+    commandLine 'texttestc', '-d', file('src/test/texttest'), '-a', 'sr', '-con'
+    // An empty stdin answers "continue" to TextTest's "Approve?" prompt for each failed test
+    standardInput = InputStream.nullInputStream()
+}

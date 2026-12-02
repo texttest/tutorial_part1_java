@@ -16,6 +16,8 @@ Each exercise follows the usual Gradle layout: the program is in 'src/main/java'
     ../gradlew classes
     texttest -d src/test/texttest
 
+A few exercises also need some test code compiling, and use a different command instead of '../gradlew classes': their README says which.
+
 To compile and run all the tests of an exercise in the console instead, use:
 
     ../gradlew texttest
@@ -30,3 +32,4 @@ On Windows use `..\gradlew.bat` instead of `../gradlew`.
 * Minesweeper - minesweeper
 * Log Dump - log_dump
 * Search and Replace - search_replace
+* Supermarket Receipt - supermarket_receipt
