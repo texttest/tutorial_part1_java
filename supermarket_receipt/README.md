@@ -29,3 +29,18 @@ The TextTest config file is in 'src/test/texttest', and your tests go there too.
 To compile and run all the tests in the console, use:
 
 	$ ../gradlew texttest
+
+## Understanding test results
+
+Once you have a good set of tests, here's another exercise: what do your tests tell you when the code changes? In 'src' there are some variants of the code, 'exercise1' to 'exercise6', each with something different about it. Some are bugs, and some might just be changes that someone made on purpose. 'exercise0' has all of them together.
+
+Compile one of them in place of the normal code, and run your tests against it. For example, for 'exercise1':
+
+	$ ../gradlew testRig -Pexercise=1
+	$ texttest -d src/test/texttest
+
+For each one, look at which tests fail, and how. Did the program crash, or did it print a different receipt? Is the difference a bug, or a change that's OK, so you'd approve the new results? What would you ask the person who made the change? Try to decide before you look at the code in 'src/exercise1/java'.
+
+To go back to the normal code, compile without '-Pexercise':
+
+	$ ../gradlew testRig
