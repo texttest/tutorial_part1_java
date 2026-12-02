@@ -9,6 +9,23 @@ java {
     }
 }
 
+// Buggy variants of the code, for practising reading test results: see README.md.
+// With '-Pexercise=3', the classes in src/exercise3/java are compiled instead of the ones of the same
+// name in src/main/java, e.g. '../gradlew testRig -Pexercise=3'. Without it, the code is as normal.
+def exercise = providers.gradleProperty('exercise').orNull
+if (exercise != null) {
+    def exerciseDir = file("src/exercise${exercise}/java")
+    if (!exerciseDir.isDirectory()) {
+        throw new GradleException("No such exercise: there is no folder ${exerciseDir}")
+    }
+    def replacedFiles = fileTree(exerciseDir).collect { exerciseDir.toPath().relativize(it.toPath()).toString().replace('\\', '/') } as Set
+    def mainDir = file('src/main/java').toPath()
+    sourceSets.main.java {
+        srcDir exerciseDir
+        exclude { element -> element.file.toPath().startsWith(mainDir) && replacedFiles.contains(element.relativePath.pathString) }
+    }
+}
+
 // TextTest runs the test rig (src/test/java/org/texttest/tutorial/supermarket/TestRig.java) with
 // 'java @build/test-rig.args': this task compiles the code and writes that file. It holds the
 // classpath, the program's classes and the test rig's, with the right separator for this computer.

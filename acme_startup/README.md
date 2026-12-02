@@ -8,20 +8,4 @@ This one only pretends to be a service: it logs the steps of starting up, and th
 
 Write a TextTest test that checks the service starts up properly. Run the program twice and compare the output. What would happen if you approved the output of one run, and then ran the test again? What could you tell TextTest so that the test passes every time it's run, but would still fail if the service started up differently?
 
-## Running the program
-
-From this folder:
-
-	$ ../gradlew -q run
-
-## Running the tests
-
-The TextTest config file is in 'src/test/texttest', and your tests go there too. Compile the program, then start TextTest from this folder:
-
-	$ ../gradlew classes
-	$ texttest -d src/test/texttest
-
-TextTest runs the compiled classes with 'java' (see 'src/test/texttest/config.acme'). It doesn't compile them, so run '../gradlew classes' again if you change the code.
-To compile and run all the tests in the console, use:
-
-	$ ../gradlew texttest
+See the [top-level README](../README.md) for how to compile the program and start TextTest.
