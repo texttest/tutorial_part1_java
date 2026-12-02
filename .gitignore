@@ -18,5 +18,6 @@ venv
 build/
 .gradle/
 
-# Program log output, when run with Gradle
-*.log
+# Program output, when run with Gradle
+minesweeper.log
+logs.zip

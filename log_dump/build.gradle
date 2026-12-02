@@ -1,0 +1,25 @@
+plugins {
+    id 'application'
+    id 'idea'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'org.texttest.tutorial.logdump.LogDump'
+}
+
+// Runs the TextTest suite in src/test/texttest in the console. Needs 'texttestc' on the PATH.
+// To view and approve differences, use the GUI instead: texttest -d src/test/texttest
+tasks.register('texttest', Exec) {
+    group = 'verification'
+    description = 'Compiles the program and ReadDump, and runs the TextTest tests in src/test/texttest.'
+    dependsOn 'classes', 'testClasses'
+    commandLine 'texttestc', '-d', file('src/test/texttest'), '-a', 'ld', '-con'
+    // An empty stdin answers "continue" to TextTest's "Approve?" prompt for each failed test
+    standardInput = InputStream.nullInputStream()
+}
