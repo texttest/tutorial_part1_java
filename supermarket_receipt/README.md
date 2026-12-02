@@ -8,7 +8,7 @@ Supermarket offers are surprisingly fiddly: three for the price of two, ten perc
 
 You'd like to write tests especially for all the various kinds of discount listed in the enum 'SpecialOfferType'.
 
-The code here is a library, not a program, so to get you started there is a test rig, 'src/test/java/dojo/supermarket/TestRig.java'. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of the receipt.
+The code here is a library, not a program, so to get you started there is a test rig, 'src/test/java/org/texttest/tutorial/supermarket/TestRig.java'. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of the receipt.
 
 - 'catalog.csv': name,unit,price - where unit is a 'ProductUnit' ('Each' or 'Kilo')
 - 'offers.csv': name,offer,argument - where offer is a 'SpecialOfferType' (e.g. 'TenPercentDiscount')

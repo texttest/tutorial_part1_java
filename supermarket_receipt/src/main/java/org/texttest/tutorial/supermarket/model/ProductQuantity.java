@@ -1,4 +1,4 @@
-package dojo.supermarket.model;
+package org.texttest.tutorial.supermarket.model;
 
 public class ProductQuantity {
     private final Product product;

@@ -1,6 +1,6 @@
-package dojo.supermarket;
+package org.texttest.tutorial.supermarket;
 
-import dojo.supermarket.model.*;
+import org.texttest.tutorial.supermarket.model.*;
 
 import java.util.Locale;
 
